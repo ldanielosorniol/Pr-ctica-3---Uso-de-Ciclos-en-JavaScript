@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Practica 3 de Daniel Osornio</title>
+</head>
+<body>
+
+    <h2>Ejercicio 1: Sumatoria</h2>
+    <label for="numSum">Ingresa un número n:</label>
+    <input type="number" id="inputSumatoria">
+    <button onclick="realizarSumatoria()">Calcular Suma</button>
+    <div id="resultadoSumatoria"></div>
+
+    <h2>Ejercicio2: Factorial</h2>
+    <label for="inputFactorial">Ingresa un numero:</label>
+    <input type="number" id="inputFactorial">
+    <button onclick="realizarFactorial()">Calcular Factorial</button>
+    <div id="resultadoFactorial"></div>
+
+    <h2> Reto: Serie Numerica</h2>
+    <label for="InputReto">Ingresa un número entero positivo:</label>
+    <input type="text" id="inputReto">
+    <button onclick="ejecutarReto()">Ejecutar Reto</button>
+    <div id="resultadoReto"></div>
+
+    <script>
+        // function para calcular la sumatoria de 1 a n.
+        function realizarSumatoria() {
+            let n = parseInt(document.getElementById('inputSumatoria').value);
+            let suma = 0;
+            // Ciclo for en el que se marca que i = 1 y si el numero (n) que coloquemos en el input-
+            // es mayor o igual a 1 ejecutara el ciclo.
+            for (let i = 1; i <= n; i++) {
+                suma += i;
+            }
+            // Resultado.
+            document.getElementById('resultadoSumatoria').innerHTML = `La sumatoria de 1 a ${n} es: ${suma}`;
+        }
+        // function para calcular el factorial de n.
+        function realizarFactorial() {
+            let n = parseInt(document.getElementById('inputFactorial').value);
+            let factorial = 1;
+            // Ciclo for que es casi igual al de la sumatoria pero en vez de sumar, multiplicamos.
+            for (let i = 1; i <= n; i++) {
+                factorial *= i;
+            }
+            // Resultado.
+            document.getElementById('resultadoFactorial').innerHTML = `El factorial de ${n} es: ${factorial}`;
+        }
+
+        function ejecutarReto() {
+            // Usamos Number para ver si trae decimales
+            let n = Number(document.getElementById('inputReto').value);
+            let divRes = document.getElementById('resultadoReto');
+            let resultado = '';
+            let suma = 0;
+            
+            // Validación
+            // Usamos Number.isInteger para detectar decimales 
+            if (isNaN(n) || n <= 0 || !Number.isInteger(n)) {
+                divRes.innerHTML = 'Error: Por favor, ingresa un número entero positivo (sin decimales).';
+                return; // Aquí termina la función si hay error
+                } 
+                // Si pasó la validación, hacemos el ciclo
+                for (let i = 1; i <= n; i++) {
+                    resultado += i + ' ';
+                    suma += i;
+                }
+                
+                // Determinar si es par o impar 
+                let paridad = (n % 2 === 0) ? "Par" : "Impar";
+                
+                // Mostrar resultados
+                divRes.innerHTML =  `La serie numérica es: ${resultado}<br> 
+                La suma de la serie es: ${suma}<br>
+                El número ${n} es: ${paridad}`;
+            }
+    </script>
+
+</body>
+</html>
